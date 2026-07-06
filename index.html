@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Friday Dispatch</title>
+<meta name="description" content="A weekly wins journal with monthly digests.">
+<meta name="theme-color" content="#0B0B0D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dispatch">
+<link rel="manifest" id="manifest-link">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230B0B0D'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23F26419' font-family='Georgia,serif'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230B0B0D'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23F26419' font-family='Georgia,serif'%3EF%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0A0B0F;
+    --bg-raised:#131620;
+    --ink:#E4E7EA;
+    --ink-dim:rgba(228,231,234,0.58);
+    --ink-faint:rgba(228,231,234,0.32);
+    --accent:#C07A45;
+    --accent-dim:rgba(192,122,69,0.14);
+    --hair:rgba(228,231,234,0.12);
+    --serif: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Roboto, sans-serif;
+    --maxw: 640px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    padding-bottom:84px;
+  }
+  a{color:inherit;}
+  button{font-family:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 22px;}
+  ::selection{background:var(--accent); color:#0B0B0D;}
+
+  /* ---------- Header ---------- */
+  header.top{
+    padding:28px 22px 18px;
+    max-width:var(--maxw);
+    margin:0 auto;
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+  }
+  .brand{display:flex; flex-direction:column; gap:2px;}
+  .brand .mark{
+    font-family:var(--serif);
+    font-size:22px;
+    letter-spacing:0.02em;
+  }
+  .brand .mark em{color:var(--accent); font-style:normal;}
+  .brand .sub{
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+  }
+  .streak-badge{
+    display:flex; align-items:center; gap:6px;
+    font-family:var(--sans);
+    font-size:13px;
+    color:var(--ink-dim);
+    padding-top:4px;
+  }
+  .streak-badge .n{
+    color:var(--accent);
+    font-weight:700;
+    font-size:15px;
+  }
+  .streak-badge .flame{color:var(--accent);}
+
+  /* ---------- Bottom nav ---------- */
+  nav.tabs{
+    position:fixed; bottom:0; left:0; right:0;
+    background:rgba(11,11,13,0.92);
+    backdrop-filter:blur(10px);
+    border-top:1px solid var(--hair);
+    display:flex;
+    z-index:40;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  nav.tabs button{
+    flex:1;
+    background:none; border:none; color:var(--ink-faint);
+    padding:12px 4px 10px;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    display:flex; flex-direction:column; align-items:center; gap:5px;
+    cursor:pointer;
+  }
+  nav.tabs button .ic{font-size:18px; line-height:1;}
+  nav.tabs button.active{color:var(--ink);}
+  nav.tabs button.active .ic{color:var(--accent);}
+
+  main{max-width:var(--maxw); margin:0 auto; padding:6px 22px 40px;}
+
+  /* ---------- Cards / general ---------- */
+  .card{
+    background:var(--bg-raised);
+    border:1px solid var(--hair);
+    border-radius:14px;
+    padding:22px;
+    margin-bottom:18px;
+  }
+  h1.page-title{
+    font-family:var(--serif);
+    font-size:26px;
+    font-weight:400;
+    margin:8px 0 20px;
+  }
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin-bottom:8px;
+  }
+
+  /* ---------- Home / prompt ---------- */
+  .prompt-card{
+    text-align:center;
+    padding:40px 24px;
+  }
+  .prompt-card .q{
+    font-family:var(--serif);
+    font-size:24px;
+    line-height:1.4;
+    margin:0 0 22px;
+  }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    background:var(--accent);
+    color:#0B0B0D;
+    border:none;
+    padding:13px 22px;
+    border-radius:9px;
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:0.02em;
+    cursor:pointer;
+  }
+  .btn.secondary{
+    background:transparent;
+    color:var(--ink);
+    border:1px solid var(--hair);
+    font-weight:500;
+  }
+  .btn.ghost{
+    background:transparent;
+    color:var(--ink-dim);
+    border:none;
+    text-decoration:underline;
+    text-underline-offset:3px;
+    padding:8px;
+    font-size:13px;
+    cursor:pointer;
+  }
+  .btn:disabled{opacity:0.4; cursor:not-allowed;}
+
+  .waiting{
+    text-align:center;
+    padding:34px 20px;
+    color:var(--ink-dim);
+  }
+  .waiting .big{
+    font-family:var(--serif);
+    color:var(--ink);
+    font-size:19px;
+    margin-bottom:6px;
+  }
+  .waiting .countdown{
+    color:var(--accent);
+    font-weight:700;
+  }
+
+  .backfill-strip{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px;
+    padding:14px 16px;
+    background:var(--accent-dim);
+    border:1px solid rgba(242,100,25,0.3);
+    border-radius:10px;
+    margin-bottom:16px;
+    font-size:13px;
+  }
+  .backfill-strip button{
+    background:none; border:1px solid rgba(242,100,25,0.5);
+    color:var(--accent); border-radius:7px;
+    padding:7px 12px; font-size:12px; cursor:pointer; white-space:nowrap;
+  }
+
+  /* ---------- This week summary card ---------- */
+  .week-meta{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:14px;
+  }
+  .week-meta .range{
+    font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-faint);
+  }
+  .week-meta .num{font-size:12px; color:var(--ink-faint);}
+  .late-tag{
+    display:inline-block;
+    font-size:10px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-dim);
+    border:1px solid var(--hair);
+    border-radius:5px;
+    padding:2px 6px;
+    margin-left:8px;
+  }
+
+  .win-row{
+    padding:14px 0;
+    border-top:1px solid var(--hair);
+  }
+  .win-row:first-of-type{border-top:none; padding-top:0;}
+  .win-text{
+    font-family:var(--serif);
+    font-size:18px;
+    line-height:1.5;
+    margin:0 0 8px;
+  }
+  .win-tags{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .chip{
+    display:inline-flex; align-items:center; gap:5px;
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--accent);
+    border:1px solid rgba(242,100,25,0.45);
+    background:var(--accent-dim);
+    border-radius:20px;
+    padding:4px 10px;
+  }
+  .size-dot{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:11px; color:var(--ink-dim);
+    letter-spacing:0.04em;
+  }
+  .size-dot .d{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--ink-faint);
+    display:inline-block;
+  }
+  .size-dot.solid .d{background:var(--ink-dim); width:9px; height:9px;}
+  .size-dot.major .d{background:var(--ink); width:11px; height:11px;}
+
+  .note-line{
+    margin-top:16px; padding-top:16px; border-top:1px dashed var(--hair);
+    font-family:var(--serif);
+    font-style:italic;
+    color:var(--ink-dim);
+    font-size:15px;
+    line-height:1.6;
+  }
+  .note-line .lbl{
+    display:block; font-family:var(--sans); font-style:normal;
+    font-size:10px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--ink-faint); margin-bottom:6px;
+  }
+
+  /* ---------- Compose ---------- */
+  .win-field{
+    margin-bottom:22px;
+    padding-bottom:22px;
+    border-bottom:1px solid var(--hair);
+  }
+  .win-field:last-of-type{border-bottom:none;}
+  .win-field label.idx{
+    font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-faint);
+    display:block; margin-bottom:10px;
+  }
+  textarea{
+    width:100%;
+    background:transparent;
+    border:none;
+    border-bottom:1px solid var(--hair);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-size:18px;
+    line-height:1.5;
+    padding:6px 0 12px;
+    resize:none;
+    outline:none;
+  }
+  textarea:focus{border-bottom-color:var(--accent);}
+  textarea.note-input{font-style:italic; font-size:16px;}
+  textarea::placeholder{color:var(--ink-faint); font-style:normal;}
+
+  .chip-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
+  .chip-btn{
+    font-size:12px; letter-spacing:0.03em;
+    padding:7px 13px;
+    border-radius:20px;
+    border:1px solid var(--hair);
+    background:transparent;
+    color:var(--ink-dim);
+    cursor:pointer;
+  }
+  .chip-btn.on{
+    color:var(--accent);
+    border-color:rgba(242,100,25,0.55);
+    background:var(--accent-dim);
+  }
+  .size-row{display:flex; gap:8px; margin-top:10px;}
+  .size-btn{
+    font-size:12px;
+    padding:6px 12px;
+    border-radius:20px;
+    border:1px solid var(--hair);
+    background:transparent;
+    color:var(--ink-dim);
+    cursor:pointer;
+  }
+  .size-btn.on{
+    color:var(--ink);
+    border-color:var(--ink-dim);
+    background:rgba(232,230,225,0.08);
+  }
+
+  .compose-actions{display:flex; gap:10px; margin-top:6px;}
+  .compose-actions .btn{flex:1;}
+
+  .week-picker{
+    display:flex; align-items:center; gap:10px; margin-bottom:16px;
+    font-size:13px; color:var(--ink-dim);
+  }
+  select.week-select{
+    background:var(--bg-raised);
+    color:var(--ink);
+    border:1px solid var(--hair);
+    border-radius:8px;
+    padding:8px 10px;
+    font-size:13px;
+  }
+
+  /* ---------- Archive ---------- */
+  .month-heading{
+    font-family:var(--serif);
+    font-size:15px;
+    letter-spacing:0.06em;
+    color:var(--ink-dim);
+    text-transform:uppercase;
+    margin:26px 0 10px;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .month-heading:first-child{margin-top:0;}
+  .month-heading a{font-size:11px; color:var(--accent); text-transform:none; letter-spacing:0.02em; text-decoration:none;}
+
+  .dispatch-card{cursor:pointer;}
+  .dispatch-card:active{opacity:0.85;}
+  .empty-state{
+    text-align:center; padding:60px 20px; color:var(--ink-faint);
+    font-family:var(--serif); font-size:16px; line-height:1.6;
+  }
+
+  /* ---------- Digest ---------- */
+  .digest-nav{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:18px;
+  }
+  .digest-nav button{
+    background:none; border:1px solid var(--hair); color:var(--ink-dim);
+    border-radius:8px; width:34px; height:34px; cursor:pointer; font-size:15px;
+  }
+  .digest-nav .m-title{font-family:var(--serif); font-size:20px;}
+
+  .bar-row{display:flex; align-items:center; gap:10px; margin-bottom:10px; font-size:12px;}
+  .bar-row .lbl{width:66px; color:var(--ink-dim); letter-spacing:0.04em; text-transform:uppercase; font-size:11px;}
+  .bar-track{flex:1; background:var(--hair); border-radius:4px; height:8px; overflow:hidden;}
+  .bar-fill{background:var(--accent); height:100%; border-radius:4px;}
+  .bar-row .cnt{width:20px; text-align:right; color:var(--ink-dim);}
+
+  .major-win{
+    padding:16px 0;
+    border-top:1px solid var(--hair);
+  }
+  .major-win:first-of-type{border-top:none;}
+  .major-win .w-meta{font-size:11px; color:var(--ink-faint); letter-spacing:0.05em; text-transform:uppercase; margin-bottom:6px;}
+  .major-win .w-text{font-family:var(--serif); font-size:19px; line-height:1.5;}
+
+  .digest-section-title{
+    font-family:var(--serif);
+    font-size:13px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin:30px 0 14px;
+  }
+
+  .notes-collected .n-item{
+    padding:14px 0; border-top:1px dashed var(--hair);
+    font-family:var(--serif); font-style:italic; font-size:16px; line-height:1.6; color:var(--ink-dim);
+  }
+  .notes-collected .n-item:first-of-type{border-top:none;}
+  .notes-collected .n-item .n-date{
+    display:block; font-family:var(--sans); font-style:normal; font-size:10px;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:5px;
+  }
+
+  .export-row{display:flex; gap:10px; margin-top:20px;}
+  .export-row .btn{flex:1; font-size:12px; padding:11px;}
+
+  .toast{
+    position:fixed; bottom:96px; left:50%; transform:translateX(-50%);
+    background:var(--ink); color:#0B0B0D; padding:10px 18px; border-radius:20px;
+    font-size:13px; font-weight:600; z-index:100; opacity:0; pointer-events:none;
+    transition:opacity 0.25s, transform 0.25s;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(-6px);}
+
+  .settings-list .btn{width:100%; margin-bottom:10px; justify-content:flex-start; text-align:left;}
+  .danger-zone{margin-top:30px; padding-top:20px; border-top:1px solid var(--hair);}
+  .danger-zone .btn{background:transparent; border:1px solid rgba(242,100,25,0.3); color:var(--accent);}
+
+  .back-link{
+    display:inline-block; margin-bottom:16px; font-size:13px; color:var(--ink-dim);
+    text-decoration:none; cursor:pointer;
+  }
+
+  /* ---------- Crater button + montage ---------- */
+  .crater-launch{
+    width:100%;
+    background:transparent;
+    border:1px solid rgba(242,100,25,0.35);
+    color:var(--ink-dim);
+    border-radius:12px;
+    padding:14px 16px;
+    font-size:13px;
+    letter-spacing:0.02em;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    margin-bottom:18px;
+  }
+  .crater-launch .mk{color:var(--accent);}
+  .crater-launch:active{background:var(--accent-dim);}
+
+  .crater-overlay{
+    position:fixed; inset:0; z-index:200;
+    background:rgba(6,6,7,0.97);
+    display:flex; flex-direction:column;
+    padding:26px 22px;
+    padding-bottom:calc(26px + env(safe-area-inset-bottom));
+  }
+  .crater-overlay.hidden{display:none;}
+  .crater-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;}
+  .crater-eyebrow{font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-faint);}
+  .crater-close{background:none; border:none; color:var(--ink-dim); font-size:22px; cursor:pointer; line-height:1;}
+  .crater-body{
+    flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+  }
+  .crater-body .cw-meta{font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); margin-bottom:18px;}
+  .crater-body .cw-text{
+    font-family:var(--serif); font-size:26px; line-height:1.5; max-width:480px;
+  }
+  .crater-empty{font-family:var(--serif); font-size:18px; color:var(--ink-dim); line-height:1.6;}
+  .crater-actions{display:flex; gap:10px; margin-top:26px;}
+
+  /* ---------- Photo attachment ---------- */
+  .photo-field{margin-top:6px;}
+  .photo-thumb-wrap{position:relative; display:inline-block; margin-top:10px;}
+  .photo-thumb{
+    max-width:100%; max-height:220px; border-radius:10px; display:block;
+    border:1px solid var(--hair);
+  }
+  .photo-remove{
+    position:absolute; top:8px; right:8px;
+    background:rgba(11,11,13,0.75); color:var(--ink);
+    border:1px solid var(--hair); border-radius:50%;
+    width:26px; height:26px; cursor:pointer; font-size:14px;
+  }
+  .photo-pick-btn{
+    background:transparent; border:1px dashed var(--hair); color:var(--ink-dim);
+    border-radius:10px; padding:12px; font-size:13px; cursor:pointer; width:100%;
+  }
+  .photo-size-note{font-size:11px; color:var(--ink-faint); margin-top:8px;}
+  .photo-size-note.warn{color:var(--accent);}
+  .dispatch-photo{
+    width:100%; max-height:280px; object-fit:cover; border-radius:10px; margin-bottom:16px; display:block;
+  }
+
+  /* ---------- Year in review ---------- */
+  .year-link{font-size:12px; color:var(--accent); text-decoration:none; cursor:pointer;}
+  .biggest-win{
+    padding:16px 0; border-top:1px solid var(--hair); display:flex; gap:12px; align-items:baseline;
+  }
+  .biggest-win:first-of-type{border-top:none;}
+  .biggest-win .rank{font-family:var(--serif); color:var(--ink-faint); font-size:14px; min-width:20px;}
+  .biggest-win .w-meta{font-size:11px; color:var(--ink-faint); letter-spacing:0.05em; text-transform:uppercase; margin-bottom:5px;}
+  .biggest-win .w-text{font-family:var(--serif); font-size:17px; line-height:1.5;}
+
+  /* ---------- Settings toggle ---------- */
+  .toggle-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 0; border-top:1px solid var(--hair);
+  }
+  .toggle-row:first-of-type{border-top:none;}
+  .toggle-row .lbl{font-size:14px;}
+  .toggle-row .sub{font-size:11px; color:var(--ink-faint); margin-top:2px;}
+  .switch{
+    width:42px; height:24px; border-radius:14px; background:var(--hair);
+    border:none; position:relative; cursor:pointer; flex-shrink:0;
+  }
+  .switch.on{background:var(--accent);}
+  .switch .knob{
+    position:absolute; top:2px; left:2px; width:20px; height:20px; border-radius:50%;
+    background:var(--ink); transition:left 0.15s;
+  }
+  .switch.on .knob{left:20px; background:#0B0B0D;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="mark">Friday <em>Dispatch</em></div>
+    <div class="sub">a weekly wins journal</div>
+  </div>
+  <div class="streak-badge" id="streakBadge"></div>
+</header>
+
+<main id="app"></main>
+
+<div class="toast" id="toast"></div>
+
+<div class="crater-overlay hidden" id="craterOverlay">
+  <div class="crater-top">
+    <span class="crater-eyebrow">A montage, for perspective</span>
+    <button class="crater-close" onclick="App.closeCrater()">&times;</button>
+  </div>
+  <div class="crater-body" id="craterBody"></div>
+  <div class="crater-actions" id="craterActions"></div>
+</div>
+
+<nav class="tabs">
+  <button data-view="home"><span class="ic">&#9679;</span>Today</button>
+  <button data-view="archive"><span class="ic">&#9776;</span>Archive</button>
+  <button data-view="digest"><span class="ic">&#9670;</span>Digest</button>
+  <button data-view="settings"><span class="ic">&#9881;</span>More</button>
+</nav>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   CONSTANTS
+   ============================================================ */
+var STORAGE_KEY = "fridayDispatch.v1";
+var CATEGORIES = ["Career","Body","Mind","Life","Build"];
+var CATEGORY_ICON = {Career:"&#9670;",Body:"&#9679;",Mind:"&#9672;",Life:"&#9673;",Build:"&#9671;"};
+var SIZES = ["small","solid","major"];
+var MS_DAY = 86400000;
+
+/* ============================================================
+   DATE / WEEK HELPERS
+   Weeks run Saturday -> Friday. The entry is "addressed" on Friday.
+   ============================================================ */
+function atMidnight(d){ var x = new Date(d); x.setHours(0,0,0,0); return x; }
+
+function weekBounds(date){
+  var d = atMidnight(date);
+  var dow = d.getDay(); // 0 Sun ... 6 Sat
+  var sinceSat = (dow - 6 + 7) % 7;
+  var start = new Date(d.getTime() - sinceSat*MS_DAY);
+  var end = new Date(start.getTime() + 6*MS_DAY);
+  return {start:start, end:end};
+}
+
+function weekKey(date){
+  var b = weekBounds(date);
+  return fmtISO(b.start);
+}
+
+function fmtISO(d){
+  var y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0");
+  return y+"-"+m+"-"+day;
+}
+
+var MONTH_ABBR = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+var MONTH_FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+function fmtRange(start,end){
+  if(start.getMonth()===end.getMonth()){
+    return MONTH_ABBR[start.getMonth()]+" "+start.getDate()+"–"+end.getDate()+", "+end.getFullYear();
+  }
+  return MONTH_ABBR[start.getMonth()]+" "+start.getDate()+" – "+MONTH_ABBR[end.getMonth()]+" "+end.getDate()+", "+end.getFullYear();
+}
+
+function dayOfYear(d){
+  var start = new Date(d.getFullYear(),0,1);
+  return Math.floor((d - start)/MS_DAY) + 1;
+}
+function weekNumberOf(endDate){
+  return Math.ceil(dayOfYear(endDate)/7);
+}
+
+function isFridayOrLater(date){
+  // within the current sat-fri week, "later" means Fri(5) or Sat(6, which is really next week start) or Sun(0, next week)
+  // Simpler: due when today's date >= that week's Friday (end date)
+  var b = weekBounds(date);
+  return atMidnight(date).getTime() >= b.end.getTime();
+}
+
+function monthKey(weekEndDate){
+  // a week belongs to the digest month of its Friday (end date)
+  return weekEndDate.getFullYear()+"-"+String(weekEndDate.getMonth()+1).padStart(2,"0");
+}
+
+/* ============================================================
+   STORE
+   ============================================================ */
+function loadData(){
+  try{
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return {entries:[], settings:{remindersEnabled:false}};
+    var parsed = JSON.parse(raw);
+    if(!parsed.entries) parsed.entries = [];
+    if(!parsed.settings) parsed.settings = {remindersEnabled:false};
+    return parsed;
+  }catch(e){ return {entries:[], settings:{remindersEnabled:false}}; }
+}
+function saveData(data){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }catch(e){
+    toast("Storage is full — try removing a photo or exporting a backup.");
+  }
+}
+var DB = loadData();
+
+function getEntry(key){
+  return DB.entries.find(function(e){ return e.weekKey===key; });
+}
+function upsertEntry(entry){
+  var idx = DB.entries.findIndex(function(e){ return e.weekKey===entry.weekKey; });
+  if(idx>-1) DB.entries[idx] = entry; else DB.entries.push(entry);
+  saveData(DB);
+}
+function sortedEntriesDesc(){
+  return DB.entries.slice().sort(function(a,b){ return b.weekKey.localeCompare(a.weekKey); });
+}
+function loggedEntriesDesc(){
+  return sortedEntriesDesc().filter(function(e){ return !e.skipped; });
+}
+function skipWeek(key){
+  upsertEntry({
+    weekKey: key,
+    wins: [],
+    note: "",
+    skipped: true,
+    loggedLate: key !== weekKey(new Date()),
+    createdAt: new Date().toISOString()
+  });
+}
+function skipAllMissing(){
+  missingWeeks().forEach(function(k){ skipWeek(k); });
+}
+
+/* ============================================================
+   STREAK
+   Consecutive weeks logged, counting back from the most recent entry.
+   ============================================================ */
+function computeStreak(){
+  var list = loggedEntriesDesc();
+  if(list.length===0) return 0;
+  var streak = 1;
+  for(var i=0;i<list.length-1;i++){
+    var cur = new Date(list[i].weekKey);
+    var prev = new Date(list[i+1].weekKey);
+    var diffDays = Math.round((cur-prev)/MS_DAY);
+    if(diffDays===7){ streak++; } else { break; }
+  }
+  return streak;
+}
+
+/* ============================================================
+   MISSING / BACKFILL DETECTION
+   Weeks between the earliest logged week (or 8 weeks ago, whichever
+   is later) and today's current week that have no entry.
+   ============================================================ */
+function missingWeeks(){
+  var list = sortedEntriesDesc();
+  var today = new Date();
+  var curKey = weekKey(today);
+  var missing = [];
+  var earliestBound = new Date(today.getTime() - 8*7*MS_DAY); // look back max 8 weeks
+  var floor = list.length ? new Date(list[list.length-1].weekKey) : earliestBound;
+  if(floor < earliestBound) floor = earliestBound;
+
+  // walk backward from current week (only include weeks already due, i.e. friday passed)
+  var cursor = weekBounds(today).start;
+  while(cursor.getTime() >= floor.getTime()){
+    var k = fmtISO(cursor);
+    var due = isFridayOrLater(cursor) || k !== curKey; // past weeks are always due
+    if(due && !getEntry(k)){
+      missing.push(k);
+    }
+    cursor = new Date(cursor.getTime() - 7*MS_DAY);
+  }
+  return missing.sort(); // ascending
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+var toastTimer=null;
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+}
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+var state = { view:"home", digestMonth:null, composeKey:null, detailKey:null };
+
+function setActiveTab(view){
+  document.querySelectorAll("nav.tabs button").forEach(function(b){
+    b.classList.toggle("active", b.dataset.view===view);
+  });
+}
+
+function navigate(view, extra){
+  state.view = view;
+  if(extra) Object.assign(state, extra);
+  setActiveTab(["home","archive","digest","settings"].includes(view) ? view : state._tabView||"home");
+  if(["home","archive","digest","settings"].includes(view)) state._tabView = view;
+  render();
+  window.scrollTo(0,0);
+}
+
+document.querySelectorAll("nav.tabs button").forEach(function(b){
+  b.addEventListener("click", function(){ navigate(b.dataset.view); });
+});
+
+/* ============================================================
+   RENDER: STREAK BADGE
+   ============================================================ */
+function renderStreakBadge(){
+  var s = computeStreak();
+  var el = document.getElementById("streakBadge");
+  if(s>0){
+    el.innerHTML = '<span class="flame">&#9670;</span> <span class="n">'+s+'</span> wk streak';
+  } else {
+    el.innerHTML = '';
+  }
+}
+
+/* ============================================================
+   WIN RENDER HELPERS
+   ============================================================ */
+function chipHtml(cat){
+  return '<span class="chip">'+ (CATEGORY_ICON[cat]||'') +' '+cat+'</span>';
+}
+function sizeHtml(size){
+  if(!size) return '';
+  return '<span class="size-dot '+size+'"><span class="d"></span>'+size+'</span>';
+}
+function winRowHtml(w){
+  return '<div class="win-row">'+
+    '<p class="win-text">'+escapeHtml(w.text)+'</p>'+
+    '<div class="win-tags">'+chipHtml(w.category)+sizeHtml(w.size)+'</div>'+
+  '</div>';
+}
+function escapeHtml(s){
+  return (s||"").replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function dispatchCardHtml(entry, clickable){
+  var b = weekBounds(new Date(entry.weekKey));
+  var html = '<div class="card'+(clickable?' dispatch-card':'')+'"'+(clickable?' data-key="'+entry.weekKey+'"':'')+'>';
+  html += '<div class="week-meta"><span class="range">'+fmtRange(b.start,b.end)+
+    (entry.loggedLate?'<span class="late-tag">logged late</span>':'')+
+    '</span><span class="num">WEEK '+weekNumberOf(b.end)+'</span></div>';
+  if(entry.photo){ html += '<img class="dispatch-photo" src="'+entry.photo+'" alt="Photo from this week">'; }
+  entry.wins.forEach(function(w){ html += winRowHtml(w); });
+  if(entry.note && entry.note.trim()){
+    html += '<div class="note-line"><span class="lbl">Note to future me</span>'+escapeHtml(entry.note)+'</div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+/* ============================================================
+   CRATER BUTTON — "rough week?" montage of past major wins
+   ============================================================ */
+var craterQueue = [];
+var craterIdx = 0;
+
+function allMajorWins(){
+  var pool = [];
+  loggedEntriesDesc().forEach(function(e){
+    var b = weekBounds(new Date(e.weekKey));
+    e.wins.forEach(function(w){
+      if(w.size==="major") pool.push({win:w, range:fmtRange(b.start,b.end)});
+    });
+  });
+  return pool;
+}
+function shuffle(arr){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){
+    var j = Math.floor(Math.random()*(i+1));
+    var t=a[i]; a[i]=a[j]; a[j]=t;
+  }
+  return a;
+}
+
+function openCrater(){
+  craterQueue = shuffle(allMajorWins());
+  craterIdx = 0;
+  document.getElementById("craterOverlay").classList.remove("hidden");
+  renderCraterFrame();
+}
+function closeCrater(){
+  document.getElementById("craterOverlay").classList.add("hidden");
+}
+function craterNext(){
+  craterIdx++;
+  if(craterIdx >= craterQueue.length) craterIdx = 0;
+  renderCraterFrame();
+}
+function renderCraterFrame(){
+  var body = document.getElementById("craterBody");
+  var actions = document.getElementById("craterActions");
+  if(craterQueue.length===0){
+    body.innerHTML = '<div class="crater-empty">No major wins logged yet.<br>Give it a few weeks — they’ll be here when you need them.</div>';
+    actions.innerHTML = '';
+    return;
+  }
+  var item = craterQueue[craterIdx];
+  body.innerHTML = '<div class="cw-meta">'+item.range+' · '+item.win.category+'</div>'+
+    '<div class="cw-text">'+escapeHtml(item.win.text)+'</div>';
+  actions.innerHTML = '<button class="btn secondary" style="flex:1" onclick="App.craterNext()">Another one</button>'+
+    '<button class="btn" style="flex:1" onclick="App.closeCrater()">Back to it</button>';
+}
+
+/* ============================================================
+   PHOTO ATTACHMENT — one compressed photo per week
+   ============================================================ */
+var PHOTO_MAX_DIM = 900;
+var PHOTO_QUALITY = 0.62;
+var PHOTO_WARN_BYTES = 350*1024; // ~350KB base64
+
+function compressPhotoFile(file, cb){
+  var reader = new FileReader();
+  reader.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var scale = Math.min(1, PHOTO_MAX_DIM / Math.max(img.width, img.height));
+      var w = Math.round(img.width*scale), h = Math.round(img.height*scale);
+      var canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      var ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, w, h);
+      cb(canvas.toDataURL("image/jpeg", PHOTO_QUALITY));
+    };
+    img.onerror = function(){ toast("Couldn't read that image."); };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function attachPhoto(input){
+  var file = input.files[0];
+  if(!file) return;
+  compressPhotoFile(file, function(dataUrl){
+    composeDraft.photo = dataUrl;
+    renderComposePreserveScroll();
+  });
+}
+function removePhoto(){
+  composeDraft.photo = null;
+  renderComposePreserveScroll();
+}
+function approxBytes(dataUrl){
+  return Math.round(dataUrl.length * 0.75);
+}
+
+/* ============================================================
+   VIEW: HOME
+   ============================================================ */
+function renderHome(){
+  var today = new Date();
+  var curKey = weekKey(today);
+  var curEntry = getEntry(curKey);
+  var due = isFridayOrLater(today);
+  var missing = missingWeeks();
+
+  var html = '';
+
+  html += '<button class="crater-launch" onclick="App.openCrater()">Rough week? <span class="mk">&#9670;</span> see a montage of your major wins</button>';
+
+  if(missing.length){
+    html += '<div class="backfill-strip"><span>'+missing.length+' week'+(missing.length>1?'s':'')+' waiting to be logged. <a class="year-link" style="text-decoration:underline" onclick="App.navigate(\'backlog\')">Manage</a></span>'+
+      '<button onclick="App.startCompose(\''+missing[0]+'\')">Backfill</button></div>';
+  }
+
+  if(curEntry){
+    html += '<h1 class="page-title">This Week</h1>';
+    html += dispatchCardHtml(curEntry,false);
+    html += '<button class="btn secondary" style="width:100%" onclick="App.startCompose(\''+curKey+'\')">Edit this week</button>';
+  } else if(due){
+    html += '<div class="card prompt-card">'+
+      '<div class="q">What are three things<br>that moved this week?</div>'+
+      '<button class="btn" onclick="App.startCompose(\''+curKey+'\')">Write the dispatch</button>'+
+      '</div>';
+  } else {
+    var b = weekBounds(today);
+    var daysLeft = Math.ceil((b.end - atMidnight(today))/MS_DAY);
+    html += '<div class="card waiting">'+
+      '<div class="big">Week in progress</div>'+
+      '<div><span class="countdown">'+daysLeft+' day'+(daysLeft===1?'':'s')+'</span> until Friday’s dispatch.</div>'+
+      '<div style="margin-top:18px"><button class="btn ghost" onclick="App.startCompose(\''+curKey+'\')">Log early anyway</button></div>'+
+      '</div>';
+  }
+
+  document.getElementById("app").innerHTML = html;
+}
+
+/* ============================================================
+   VIEW: COMPOSE
+   ============================================================ */
+var composeDraft = null;
+
+function startCompose(key){
+  var existing = getEntry(key);
+  composeDraft = existing ? JSON.parse(JSON.stringify(existing)) : {
+    weekKey: key,
+    wins: [{text:"",category:"Career",size:""},{text:"",category:"Career",size:""},{text:"",category:"Career",size:""}],
+    note: "",
+    loggedLate: key !== weekKey(new Date()),
+    createdAt: new Date().toISOString()
+  };
+  navigate("compose", {composeKey:key});
+}
+
+function renderCompose(){
+  var key = state.composeKey;
+  var b = weekBounds(new Date(key));
+  var isBackfill = key !== weekKey(new Date());
+  var missing = missingWeeks();
+  var pickable = missing.slice();
+  if(!pickable.includes(key)) pickable.unshift(key);
+  pickable = Array.from(new Set(pickable)).sort();
+
+  var html = '<a class="back-link" onclick="App.navigate(\'home\')">&larr; Back</a>';
+  html += '<h1 class="page-title">Dispatch</h1>';
+
+  if(pickable.length>1){
+    html += '<div class="week-picker">Logging for <select class="week-select" id="weekSelect">';
+    pickable.forEach(function(k){
+      var bb = weekBounds(new Date(k));
+      html += '<option value="'+k+'"'+(k===key?' selected':'')+'>'+fmtRange(bb.start,bb.end)+'</option>';
+    });
+    html += '</select></div>';
+  } else {
+    html += '<div class="eyebrow">'+fmtRange(b.start,b.end)+(isBackfill?' — logged late':'')+'</div>';
+  }
+
+  [0,1,2].forEach(function(i){
+    var w = composeDraft.wins[i];
+    html += '<div class="win-field">'+
+      '<label class="idx">Win '+(i+1)+' of 3</label>'+
+      '<textarea rows="2" maxlength="240" data-idx="'+i+'" class="win-input" placeholder="One or two sentences…">'+escapeHtml(w.text)+'</textarea>'+
+      '<div class="chip-row">'+CATEGORIES.map(function(c){
+        return '<button type="button" class="chip-btn'+(w.category===c?' on':'')+'" data-idx="'+i+'" data-cat="'+c+'">'+c+'</button>';
+      }).join('')+'</div>'+
+      '<div class="size-row">'+SIZES.map(function(s){
+        return '<button type="button" class="size-btn'+(w.size===s?' on':'')+'" data-idx="'+i+'" data-size="'+s+'">'+s+'</button>';
+      }).join('')+'</div>'+
+      '</div>';
+  });
+
+  html += '<div class="win-field">'+
+    '<label class="idx">Note to future me (optional)</label>'+
+    '<textarea rows="2" maxlength="280" class="note-input" id="noteInput" placeholder="Anything worth remembering…">'+escapeHtml(composeDraft.note||"")+'</textarea>'+
+    '</div>';
+
+  html += '<div class="win-field photo-field">'+
+    '<label class="idx">Photo (optional, one per week)</label>';
+  if(composeDraft.photo){
+    var bytes = approxBytes(composeDraft.photo);
+    html += '<div class="photo-thumb-wrap">'+
+      '<img class="photo-thumb" src="'+composeDraft.photo+'" alt="Attached photo">'+
+      '<button type="button" class="photo-remove" onclick="App.removePhoto()">&times;</button>'+
+      '</div>'+
+      '<div class="photo-size-note'+(bytes>PHOTO_WARN_BYTES?' warn':'')+'">~'+Math.round(bytes/1024)+'KB stored locally'+
+      (bytes>PHOTO_WARN_BYTES?' — on the larger side for localStorage, but fine occasionally.':'')+'</div>';
+  } else {
+    html += '<button type="button" class="photo-pick-btn" onclick="document.getElementById(\'photoInput\').click()">Attach a photo</button>'+
+      '<input type="file" id="photoInput" accept="image/*" style="display:none" onchange="App.attachPhoto(this)">'+
+      '<div class="photo-size-note">Compressed and stored on this device only.</div>';
+  }
+  html += '</div>';
+
+  html += '<div class="compose-actions">'+
+    '<button class="btn secondary" onclick="App.navigate(\'home\')">Cancel</button>'+
+    '<button class="btn" id="saveBtn">Save dispatch</button>'+
+    '</div>';
+
+  document.getElementById("app").innerHTML = html;
+
+  document.querySelectorAll(".win-input").forEach(function(ta){
+    ta.addEventListener("input", function(){ composeDraft.wins[+ta.dataset.idx].text = ta.value; });
+  });
+  document.querySelectorAll(".chip-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      composeDraft.wins[+btn.dataset.idx].category = btn.dataset.cat;
+      renderComposePreserveScroll();
+    });
+  });
+  document.querySelectorAll(".size-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var idx = +btn.dataset.idx;
+      composeDraft.wins[idx].size = composeDraft.wins[idx].size===btn.dataset.size ? "" : btn.dataset.size;
+      renderComposePreserveScroll();
+    });
+  });
+  var noteInput = document.getElementById("noteInput");
+  if(noteInput) noteInput.addEventListener("input", function(){ composeDraft.note = noteInput.value; });
+
+  var weekSelect = document.getElementById("weekSelect");
+  if(weekSelect) weekSelect.addEventListener("change", function(){
+    startCompose(weekSelect.value);
+  });
+
+  document.getElementById("saveBtn").addEventListener("click", saveCompose);
+}
+
+function renderComposePreserveScroll(){
+  var y = window.scrollY;
+  renderCompose();
+  window.scrollTo(0,y);
+}
+
+function saveCompose(){
+  var wins = composeDraft.wins;
+  for(var i=0;i<3;i++){
+    if(!wins[i].text.trim()){
+      toast("Win "+(i+1)+" needs a few words.");
+      return;
+    }
+  }
+  composeDraft.loggedLate = composeDraft.weekKey !== weekKey(new Date());
+  composeDraft.savedAt = new Date().toISOString();
+  upsertEntry(composeDraft);
+  toast("Dispatch saved.");
+  navigate("home");
+}
+
+/* ============================================================
+   VIEW: ARCHIVE
+   ============================================================ */
+function renderArchive(){
+  var list = loggedEntriesDesc();
+  var html = '<h1 class="page-title">Archive</h1>';
+  if(list.length===0){
+    html += '<div class="empty-state">No dispatches yet.<br>Your first week is waiting to be written.</div>';
+    document.getElementById("app").innerHTML = html;
+    return;
+  }
+  var lastMonth = null;
+  list.forEach(function(entry){
+    var b = weekBounds(new Date(entry.weekKey));
+    var mk = monthKey(b.end);
+    if(mk !== lastMonth){
+      html += '<div class="month-heading"><span>'+MONTH_FULL[b.end.getMonth()]+' '+b.end.getFullYear()+'</span>'+
+        '<a onclick="App.openDigest(\''+mk+'\')">Digest &rarr;</a></div>';
+      lastMonth = mk;
+    }
+    html += dispatchCardHtml(entry, true);
+  });
+  document.getElementById("app").innerHTML = html;
+  document.querySelectorAll(".dispatch-card").forEach(function(c){
+    c.addEventListener("click", function(){ navigate("detail", {detailKey:c.dataset.key}); });
+  });
+}
+
+/* ============================================================
+   VIEW: DETAIL (single dispatch, full page)
+   ============================================================ */
+function renderDetail(){
+  var entry = getEntry(state.detailKey);
+  if(!entry){ navigate("archive"); return; }
+  var html = '<a class="back-link" onclick="App.navigate(\'archive\')">&larr; Archive</a>';
+  html += dispatchCardHtml(entry,false);
+  html += '<button class="btn secondary" style="width:100%" onclick="App.startCompose(\''+entry.weekKey+'\')">Edit</button>';
+  document.getElementById("app").innerHTML = html;
+}
+
+/* ============================================================
+   VIEW: BACKLOG — manage weeks waiting to be logged, no shame.
+   ============================================================ */
+function renderBacklog(){
+  var missing = missingWeeks();
+  var html = '<a class="back-link" onclick="App.navigate(\'home\')">&larr; Back</a>';
+  html += '<h1 class="page-title">Backlog</h1>';
+  if(missing.length===0){
+    html += '<div class="empty-state">Nothing waiting.<br>You’re caught up.</div>';
+    document.getElementById("app").innerHTML = html;
+    return;
+  }
+  html += '<div class="card"><div class="eyebrow">'+missing.length+' week'+(missing.length>1?'s':'')+' with no dispatch</div>'+
+    '<div style="font-size:13px;color:var(--ink-dim);line-height:1.6">Log them if you remember, or clear them — a quiet week is still information. No shame either way.</div>'+
+    '</div>';
+  missing.forEach(function(k){
+    var b = weekBounds(new Date(k));
+    html += '<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px">'+
+      '<span style="font-size:13px;color:var(--ink-dim)">'+fmtRange(b.start,b.end)+'</span>'+
+      '<div style="display:flex;gap:8px">'+
+      '<button class="btn secondary" style="padding:8px 12px;font-size:12px" onclick="App.startCompose(\''+k+'\')">Log it</button>'+
+      '<button class="btn ghost" style="padding:8px" onclick="App.skipOne(\''+k+'\')">Clear</button>'+
+      '</div></div>';
+  });
+  html += '<button class="btn secondary" style="width:100%;margin-top:6px" onclick="App.clearBacklog()">Clear entire backlog</button>';
+  document.getElementById("app").innerHTML = html;
+}
+function skipOne(key){
+  skipWeek(key);
+  toast("Week cleared.");
+  renderBacklog();
+}
+function clearBacklog(){
+  if(confirm("Clear every waiting week? You can still export a backup first from Settings.")){
+    skipAllMissing();
+    toast("Backlog cleared.");
+    navigate("home");
+  }
+}
+
+/* ============================================================
+   VIEW: DIGEST (monthly)
+   ============================================================ */
+function allMonthKeysWithEntries(){
+  var set = new Set();
+  loggedEntriesDesc().forEach(function(e){
+    var b = weekBounds(new Date(e.weekKey));
+    set.add(monthKey(b.end));
+  });
+  return Array.from(set).sort();
+}
+
+function openDigest(mk){ navigate("digest", {digestMonth:mk}); }
+
+function entriesForMonth(mk){
+  return loggedEntriesDesc().filter(function(e){
+    var b = weekBounds(new Date(e.weekKey));
+    return monthKey(b.end)===mk;
+  }).sort(function(a,b){ return a.weekKey.localeCompare(b.weekKey); });
+}
+
+function renderDigest(){
+  var months = allMonthKeysWithEntries();
+  if(months.length===0){
+    document.getElementById("app").innerHTML = '<h1 class="page-title">Monthly Digest</h1><div class="empty-state">No wins logged yet.<br>Digests appear once a month has entries.</div>';
+    return;
+  }
+  if(!state.digestMonth || !months.includes(state.digestMonth)){
+    state.digestMonth = months[months.length-1];
+  }
+  var mk = state.digestMonth;
+  var idx = months.indexOf(mk);
+  var entries = entriesForMonth(mk);
+  var parts = mk.split("-");
+  var monthLabel = MONTH_FULL[parseInt(parts[1],10)-1] + " " + parts[0];
+
+  // category counts
+  var counts = {}; CATEGORIES.forEach(function(c){ counts[c]=0; });
+  var majors = [];
+  var notes = [];
+  entries.forEach(function(e){
+    var b = weekBounds(new Date(e.weekKey));
+    e.wins.forEach(function(w){
+      counts[w.category] = (counts[w.category]||0)+1;
+      if(w.size==="major") majors.push({win:w, range:fmtRange(b.start,b.end)});
+    });
+    if(e.note && e.note.trim()) notes.push({note:e.note, range:fmtRange(b.start,b.end)});
+  });
+  var maxCount = Math.max.apply(null, Object.values(counts).concat([1]));
+
+  var html = '<div class="digest-nav">'+
+    '<button '+(idx<=0?'disabled':'')+' onclick="App.shiftDigest(-1)">&larr;</button>'+
+    '<div class="m-title">'+monthLabel+'</div>'+
+    '<button '+(idx>=months.length-1?'disabled':'')+' onclick="App.shiftDigest(1)">&rarr;</button>'+
+    '</div>';
+  html += '<div style="text-align:right;margin-bottom:16px"><a class="year-link" onclick="App.openYear(\''+parts[0]+'\')">'+parts[0]+' year in review &rarr;</a></div>';
+
+  html += '<div class="card">';
+  html += '<div class="eyebrow">Wins by category</div>';
+  CATEGORIES.forEach(function(c){
+    var pct = Math.round((counts[c]/maxCount)*100);
+    html += '<div class="bar-row"><span class="lbl">'+c+'</span><div class="bar-track"><div class="bar-fill" style="width:'+pct+'%"></div></div><span class="cnt">'+counts[c]+'</span></div>';
+  });
+  html += '</div>';
+
+  if(majors.length){
+    html += '<div class="digest-section-title">Major wins</div><div class="card">';
+    majors.forEach(function(m){
+      html += '<div class="major-win"><div class="w-meta">'+m.range+' · '+m.win.category+'</div><div class="w-text">'+escapeHtml(m.win.text)+'</div></div>';
+    });
+    html += '</div>';
+  }
+
+  html += '<div class="digest-section-title">Every week this month</div>';
+  entries.forEach(function(e){ html += dispatchCardHtml(e,false); });
+
+  if(notes.length){
+    html += '<div class="digest-section-title">Notes to future me</div><div class="card notes-collected">';
+    notes.forEach(function(n){
+      html += '<div class="n-item"><span class="n-date">'+n.range+'</span>'+escapeHtml(n.note)+'</div>';
+    });
+    html += '</div>';
+  }
+
+  html += '<div class="export-row">'+
+    '<button class="btn secondary" onclick="App.copyDigestMarkdown(\''+mk+'\')">Copy as Markdown</button>'+
+    '<button class="btn secondary" onclick="App.downloadDigestMarkdown(\''+mk+'\')">Download .md</button>'+
+    '</div>';
+
+  document.getElementById("app").innerHTML = html;
+}
+
+function shiftDigest(dir){
+  var months = allMonthKeysWithEntries();
+  var idx = months.indexOf(state.digestMonth) + dir;
+  if(idx<0||idx>=months.length) return;
+  state.digestMonth = months[idx];
+  renderDigest();
+}
+
+function buildDigestMarkdown(mk){
+  var entries = entriesForMonth(mk);
+  var parts = mk.split("-");
+  var monthLabel = MONTH_FULL[parseInt(parts[1],10)-1] + " " + parts[0];
+  var counts = {}; CATEGORIES.forEach(function(c){ counts[c]=0; });
+  var majors = []; var notes = [];
+  entries.forEach(function(e){
+    var b = weekBounds(new Date(e.weekKey));
+    e.wins.forEach(function(w){
+      counts[w.category]=(counts[w.category]||0)+1;
+      if(w.size==="major") majors.push({win:w, range:fmtRange(b.start,b.end)});
+    });
+    if(e.note && e.note.trim()) notes.push({note:e.note, range:fmtRange(b.start,b.end)});
+  });
+
+  var md = "# "+monthLabel+" — Monthly Digest\n\n";
+  md += "## Wins by category\n\n";
+  CATEGORIES.forEach(function(c){ md += "- "+c+": "+counts[c]+"\n"; });
+  md += "\n";
+  if(majors.length){
+    md += "## Major wins\n\n";
+    majors.forEach(function(m){ md += "- **"+m.range+"** ("+m.win.category+") — "+m.win.text+"\n"; });
+    md += "\n";
+  }
+  md += "## Every week this month\n\n";
+  entries.forEach(function(e){
+    var b = weekBounds(new Date(e.weekKey));
+    md += "### Week "+weekNumberOf(b.end)+" · "+fmtRange(b.start,b.end)+(e.loggedLate?" (logged late)":"")+"\n\n";
+    e.wins.forEach(function(w){
+      md += "- "+w.text+" — *"+w.category+(w.size?", "+w.size:"")+"*\n";
+    });
+    if(e.note && e.note.trim()) md += "\n> Note to future me: "+e.note+"\n";
+    md += "\n";
+  });
+  if(notes.length){
+    md += "## Notes to future me\n\n";
+    notes.forEach(function(n){ md += "- **"+n.range+"**: "+n.note+"\n"; });
+  }
+  return md;
+}
+
+function copyDigestMarkdown(mk){
+  var md = buildDigestMarkdown(mk);
+  navigator.clipboard.writeText(md).then(function(){ toast("Digest copied."); })
+    .catch(function(){ toast("Couldn't copy — try download instead."); });
+}
+function downloadDigestMarkdown(mk){
+  var md = buildDigestMarkdown(mk);
+  var parts = mk.split("-");
+  downloadBlob(md, "friday-dispatch-"+MONTH_FULL[parseInt(parts[1],10)-1].toLowerCase()+"-"+parts[0]+".md", "text/markdown");
+  toast("Digest downloaded.");
+}
+
+/* ============================================================
+   VIEW: YEAR IN REVIEW
+   ============================================================ */
+function allYearsWithEntries(){
+  var set = new Set();
+  loggedEntriesDesc().forEach(function(e){
+    var b = weekBounds(new Date(e.weekKey));
+    set.add(b.end.getFullYear());
+  });
+  return Array.from(set).sort();
+}
+function entriesForYear(year){
+  return loggedEntriesDesc().filter(function(e){
+    return weekBounds(new Date(e.weekKey)).end.getFullYear()===year;
+  }).sort(function(a,b){ return a.weekKey.localeCompare(b.weekKey); });
+}
+function openYear(year){ navigate("year", {yearSelected:parseInt(year,10)}); }
+
+function renderYear(){
+  var years = allYearsWithEntries();
+  if(years.length===0){
+    document.getElementById("app").innerHTML = '<h1 class="page-title">Year in Review</h1><div class="empty-state">No dispatches yet this year.</div>';
+    return;
+  }
+  if(!state.yearSelected || !years.includes(state.yearSelected)){
+    state.yearSelected = years[years.length-1];
+  }
+  var year = state.yearSelected;
+  var idx = years.indexOf(year);
+  var entries = entriesForYear(year);
+
+  var counts = {}; CATEGORIES.forEach(function(c){ counts[c]=0; });
+  var allWins = [];
+  entries.forEach(function(e){
+    var b = weekBounds(new Date(e.weekKey));
+    e.wins.forEach(function(w){
+      counts[w.category] = (counts[w.category]||0)+1;
+      allWins.push({win:w, range:fmtRange(b.start,b.end)});
+    });
+  });
+  var maxCount = Math.max.apply(null, Object.values(counts).concat([1]));
+
+  // Ten biggest wins: majors first (chronological), then backfill with solid wins if fewer than 10 majors exist.
+  var sizeRank = {major:0, solid:1, small:2, "":3};
+  var ranked = allWins.slice().sort(function(a,b){ return (sizeRank[a.win.size]||3) - (sizeRank[b.win.size]||3); });
+  var biggest = ranked.slice(0,10);
+
+  var html = '<div class="digest-nav">'+
+    '<button '+(idx<=0?'disabled':'')+' onclick="App.shiftYear(-1)">&larr;</button>'+
+    '<div class="m-title">'+year+'</div>'+
+    '<button '+(idx>=years.length-1?'disabled':'')+' onclick="App.shiftYear(1)">&rarr;</button>'+
+    '</div>';
+
+  html += '<div class="card">';
+  html += '<div class="eyebrow">'+entries.length+' week'+(entries.length===1?'':'s')+' logged · '+allWins.length+' wins</div>';
+  CATEGORIES.forEach(function(c){
+    var pct = Math.round((counts[c]/maxCount)*100);
+    html += '<div class="bar-row"><span class="lbl">'+c+'</span><div class="bar-track"><div class="bar-fill" style="width:'+pct+'%"></div></div><span class="cnt">'+counts[c]+'</span></div>';
+  });
+  html += '</div>';
+
+  if(biggest.length){
+    html += '<div class="digest-section-title">The '+biggest.length+' biggest wins of '+year+'</div><div class="card">';
+    biggest.forEach(function(item,i){
+      html += '<div class="biggest-win"><span class="rank">'+(i+1)+'</span><div>'+
+        '<div class="w-meta">'+item.range+' · '+item.win.category+(item.win.size?' · '+item.win.size:'')+'</div>'+
+        '<div class="w-text">'+escapeHtml(item.win.text)+'</div></div></div>';
+    });
+    html += '</div>';
+  }
+
+  document.getElementById("app").innerHTML = html;
+}
+function shiftYear(dir){
+  var years = allYearsWithEntries();
+  var idx = years.indexOf(state.yearSelected) + dir;
+  if(idx<0||idx>=years.length) return;
+  state.yearSelected = years[idx];
+  renderYear();
+}
+
+/* ============================================================
+   VIEW: SETTINGS / EXPORT
+   ============================================================ */
+function renderSettings(){
+  var s = computeStreak();
+  var totalWeeks = loggedEntriesDesc().length;
+  var backlogCount = missingWeeks().length;
+  var html = '<h1 class="page-title">More</h1>';
+  html += '<div class="card">';
+  html += '<div class="eyebrow">Journal</div>';
+  html += '<div style="font-family:var(--serif);font-size:16px;line-height:1.8">'+totalWeeks+' week'+(totalWeeks===1?'':'s')+' logged<br>Current streak: <span style="color:var(--accent)">'+s+'</span></div>';
+  if(backlogCount>0){
+    html += '<div style="margin-top:10px"><a class="year-link" onclick="App.navigate(\'backlog\')">'+backlogCount+' week'+(backlogCount>1?'s':'')+' waiting — manage backlog &rarr;</a></div>';
+  }
+  html += '</div>';
+
+  html += '<div class="card">';
+  html += '<div class="eyebrow">Reminders</div>';
+  var notifSupported = "Notification" in window;
+  var enabled = DB.settings.remindersEnabled && notifSupported && Notification.permission==="granted";
+  html += '<div class="toggle-row"><div><div class="lbl">Friday nudge</div>'+
+    '<div class="sub">'+(notifSupported ? 'A gentle reminder if Friday arrives and the week isn’t logged yet — only while this tab is open.' : 'Notifications aren’t supported in this browser.')+'</div></div>'+
+    '<button class="switch'+(enabled?' on':'')+'" '+(notifSupported?'':'disabled')+' onclick="App.toggleReminders()"><span class="knob"></span></button>'+
+    '</div>';
+  html += '</div>';
+
+  html += '<div class="card settings-list">';
+  html += '<div class="eyebrow">Export</div>';
+  html += '<button class="btn secondary" onclick="App.downloadAllJSON()">Export everything as JSON</button>';
+  html += '<button class="btn secondary" onclick="App.importJSON()">Import from JSON</button>';
+  html += '</div>';
+
+  html += '<div class="card danger-zone">';
+  html += '<div class="eyebrow">Reset</div>';
+  html += '<button class="btn" onclick="App.confirmClear()">Clear all data</button>';
+  html += '</div>';
+
+  document.getElementById("app").innerHTML = html;
+}
+
+function downloadBlob(content, filename, mime){
+  var blob = new Blob([content], {type: mime+";charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 500);
+}
+
+function downloadAllJSON(){
+  var out = JSON.stringify(DB, null, 2);
+  downloadBlob(out, "friday-dispatch-export-"+fmtISO(new Date())+".json", "application/json");
+  toast("Export downloaded.");
+}
+
+function importJSON(){
+  var input = document.createElement("input");
+  input.type = "file"; input.accept = "application/json";
+  input.addEventListener("change", function(){
+    var file = input.files[0];
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try{
+        var parsed = JSON.parse(reader.result);
+        if(!parsed.entries) throw new Error("bad format");
+        DB = parsed;
+        saveData(DB);
+        toast("Import complete.");
+        navigate("home");
+      }catch(e){ toast("Couldn't read that file."); }
+    };
+    reader.readAsText(file);
+  });
+  input.click();
+}
+
+/* ============================================================
+   NOTIFICATIONS — gentle Friday nudge (foreground only; a static
+   PWA with no push server can't wake up in the background, so this
+   checks once on load and hourly while the tab stays open).
+   ============================================================ */
+function toggleReminders(){
+  if(!("Notification" in window)){ toast("Notifications aren't supported here."); return; }
+  if(!DB.settings.remindersEnabled){
+    Notification.requestPermission().then(function(perm){
+      if(perm==="granted"){
+        DB.settings.remindersEnabled = true;
+        saveData(DB);
+        toast("Friday nudges on.");
+      } else {
+        toast("Notifications weren't allowed.");
+      }
+      renderSettings();
+    });
+  } else {
+    DB.settings.remindersEnabled = false;
+    saveData(DB);
+    renderSettings();
+  }
+}
+function maybeNotify(){
+  if(!("Notification" in window)) return;
+  if(!DB.settings.remindersEnabled || Notification.permission!=="granted") return;
+  var today = new Date();
+  var curKey = weekKey(today);
+  if(!isFridayOrLater(today)) return;
+  if(getEntry(curKey)) return;
+  var todayISO = fmtISO(today);
+  if(DB.settings.lastNotified === todayISO) return;
+  try{
+    new Notification("Friday Dispatch", {
+      body: "What are three things that moved this week?",
+      icon: undefined
+    });
+  }catch(e){ /* ignore */ }
+  DB.settings.lastNotified = todayISO;
+  saveData(DB);
+}
+
+function confirmClear(){
+  if(confirm("This clears every dispatch on this device. Export a backup first if you want to keep it. Continue?")){
+    DB = {entries:[]};
+    saveData(DB);
+    toast("Cleared.");
+    navigate("home");
+  }
+}
+
+/* ============================================================
+   MAIN RENDER SWITCH
+   ============================================================ */
+function render(){
+  renderStreakBadge();
+  if(state.view==="home") renderHome();
+  else if(state.view==="compose") renderCompose();
+  else if(state.view==="archive") renderArchive();
+  else if(state.view==="detail") renderDetail();
+  else if(state.view==="digest") renderDigest();
+  else if(state.view==="year") renderYear();
+  else if(state.view==="backlog") renderBacklog();
+  else if(state.view==="settings") renderSettings();
+}
+
+/* ============================================================
+   PWA: inline manifest + service worker
+   ============================================================ */
+(function setupManifest(){
+  var manifest = {
+    name: "Friday Dispatch",
+    short_name: "Dispatch",
+    start_url: ".",
+    scope: ".",
+    display: "standalone",
+    background_color: "#0B0B0D",
+    theme_color: "#0B0B0D",
+    description: "A weekly wins journal with monthly digests.",
+    icons: [
+      {src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%230B0B0D'/%3E%3Ctext x='96' y='130' font-size='110' text-anchor='middle' fill='%23F26419' font-family='Georgia,serif'%3EF%3C/text%3E%3C/svg%3E", sizes:"192x192", type:"image/svg+xml"},
+      {src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230B0B0D'/%3E%3Ctext x='256' y='350' font-size='300' text-anchor='middle' fill='%23F26419' font-family='Georgia,serif'%3EF%3C/text%3E%3C/svg%3E", sizes:"512x512", type:"image/svg+xml"}
+    ]
+  };
+  var blob = new Blob([JSON.stringify(manifest)], {type:"application/manifest+json"});
+  document.getElementById("manifest-link").href = URL.createObjectURL(blob);
+})();
+
+if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
+  window.addEventListener("load", function(){
+    // A companion sw.js (app-shell cache) is expected alongside this file when deployed.
+    navigator.serviceWorker.register("sw.js").catch(function(){ /* offline caching unavailable without sw.js present */ });
+  });
+}
+
+/* ============================================================
+   PUBLIC API (used by inline onclick handlers)
+   ============================================================ */
+window.App = {
+  navigate: navigate,
+  startCompose: startCompose,
+  openDigest: openDigest,
+  shiftDigest: shiftDigest,
+  copyDigestMarkdown: copyDigestMarkdown,
+  downloadDigestMarkdown: downloadDigestMarkdown,
+  downloadAllJSON: downloadAllJSON,
+  importJSON: importJSON,
+  confirmClear: confirmClear,
+  openCrater: openCrater,
+  closeCrater: closeCrater,
+  craterNext: craterNext,
+  attachPhoto: attachPhoto,
+  removePhoto: removePhoto,
+  openYear: openYear,
+  shiftYear: shiftYear,
+  toggleReminders: toggleReminders,
+  skipOne: skipOne,
+  clearBacklog: clearBacklog
+};
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+setActiveTab("home");
+render();
+maybeNotify();
+setInterval(maybeNotify, 60*60*1000);
+
+})();
+</script>
+</body>
+</html>
